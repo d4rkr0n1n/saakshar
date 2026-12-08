@@ -12,14 +12,30 @@ const description =
 // Link previews need absolute URLs. Set NEXT_PUBLIC_SITE_URL to the live domain, e.g. https://saakshar.org.
 // Without it Next falls back to the Vercel URL, or localhost in development.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+// GitHub Pages serves the site from a sub-path; next.config.ts reads the same variable.
+const basePath = process.env.PAGES_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title,
   description,
-  // The preview image comes from app/opengraph-image.tsx; X falls back to it too.
-  openGraph: { title, description, siteName: "Saakshar", type: "website", locale: "en_IN", url: "/" },
-  twitter: { card: "summary_large_image", title, description },
+  // The preview image comes from app/og.png/route.tsx. Metadata URLs resolve against metadataBase,
+  // which already holds the sub-path, so these stay relative to it.
+  openGraph: {
+    title,
+    description,
+    siteName: "Saakshar",
+    type: "website",
+    locale: "en_IN",
+    url: "./",
+    images: [{ url: "og.png", width: 1200, height: 630, alt: "Saakshar: Learning is for everyone. No exceptions, no age limit." }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["og.png"] },
+  // Icon links are not resolved against metadataBase, so they carry the basePath themselves.
+  icons: {
+    icon: { url: `${basePath}/icon.svg`, type: "image/svg+xml", sizes: "any" },
+    apple: { url: `${basePath}/apple-icon.png`, sizes: "180x180", type: "image/png" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

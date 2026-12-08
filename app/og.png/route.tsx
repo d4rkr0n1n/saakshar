@@ -3,9 +3,12 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // Link preview for WhatsApp, X, LinkedIn and the rest. Sticker style from DESIGN.md, built at build time.
-export const alt = "Saakshar: Learning is for everyone. No exceptions, no age limit.";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// A route handler named og.png rather than opengraph-image.tsx, so the static export writes a
+// file with a .png extension that GitHub Pages serves as image/png. layout.tsx links it.
+// Rendered once at build time: the site is a static export.
+export const dynamic = "force-static";
+
+const size = { width: 1200, height: 630 };
 
 const INK = "#1A1A2E";
 const SAFFRON = "#FF9933";
@@ -18,7 +21,7 @@ const [fraunces, inter, icon] = await Promise.all([
   readFile(join(process.cwd(), "app/icon.svg"), "base64"),
 ]);
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
