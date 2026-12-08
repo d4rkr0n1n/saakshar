@@ -104,10 +104,10 @@ export async function drawPledgeCard(name: string, picks: string[], at: number):
     size -= 8;
     ctx.font = `700 ${size}px ${display}`;
     lines = wrap(ctx, headline, inner);
-  } while (lines.length > 2 && size > 48);
+  } while ((lines.length > 2 || lines.some((line) => ctx.measureText(line).width > inner)) && size > 48);
   for (const l of lines) {
     y += size + 12;
-    ctx.fillText(l, left, y);
+    ctx.fillText(l, left, y, inner);
   }
   y += 56;
   ctx.font = `400 36px ${sans}`;
