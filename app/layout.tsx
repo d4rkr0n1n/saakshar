@@ -28,9 +28,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "./",
-    images: [{ url: "og.png", width: 1200, height: 630, alt: "Saakshar: Learning is for everyone. No exceptions, no age limit." }],
+    images: [{ url: "og.png", width: 1200, height: 1200, alt: "Saakshar: Learning is for everyone. No exceptions, no age limit." }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["og.png"] },
+  // "summary" is X's square card; summary_large_image would crop the square to 2:1.
+  twitter: { card: "summary", title, description, images: ["og.png"] },
   // Icon links are not resolved against metadataBase, so they carry the basePath themselves.
   icons: {
     icon: { url: `${basePath}/icon.svg`, type: "image/svg+xml", sizes: "any" },
