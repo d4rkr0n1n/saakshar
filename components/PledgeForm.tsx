@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { pledgeOptions } from "@/lib/content";
+
+type Pledge = { name: string; picks: number[]; at: number };
+const KEY = "saakshar-pledge";
+
+export function PledgeForm() {
+  const [name, setName] = useState("");
+  const [picks, setPicks] = useState<number[]>([]);
+  const [saved, setSaved] = useState<Pledge | null>(null);
+  const [error, setError] = useState("");
+
+  // Restore a pledge made earlier on this device.
+  useEffect(() => {
+    try {
+      const p = JSON.parse(localStorage.getItem(KEY) || "null") as Pledge | null;
+      if (p && Array.isArray(p.picks)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
+        setName(p.name || "");
+        setPicks(p.picks.filter((i) => i >= 0 && i < pledgeOptions.length));
+        setSaved(p);
+      }
+    } catch {}
+  }, []);
+
+  const toggle = (i: number) => setPicks((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i].sort()));
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!picks.length) {
+      setError("Choose at least one thing you will do.");
+      setSaved(null);
+      return;
+    }
+    setError("");
+    const p = { name: name.trim().slice(0, 40), picks, at: Date.now() };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(p));
+    } catch {}
+    setSaved(p);
+  };
+
+  return (
+    <form onSubmit={submit} noValidate className="rounded-md bg-paper p-6 text-ink">
+      <h3 className="mb-2 font-display text-[22px] leading-7">Make a pledge</h3>
+      <p className="mb-4 text-small text-muted">Choose what you will do this month.</p>
+
+      <label htmlFor="pname" className="mb-2 block font-bold">
+        Your first name (optional)
+      </label>
+      <input
+        id="pname"
+        type="text"
+        autoComplete="given-name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        className="mb-4 min-h-12 w-full rounded-md border-2 border-muted bg-paper px-3 py-2.5 text-body text-ink"
+      />
+
+      <fieldset className="mb-4">
+        <legend className="mb-2 font-bold">I will…</legend>
+        {pledgeOptions.map((o, i) => (
+          <label key={o} htmlFor={`opt${i}`} className="flex min-h-11 items-center gap-3">
+            <input
+              id={`opt${i}`}
+              type="checkbox"
+              checked={picks.includes(i)}
+              onChange={() => toggle(i)}
+              className="size-[22px] flex-none accent-navy"
+            />
+            {o}
+          </label>
+        ))}
+      </fieldset>
+
+      <p role="alert" className="mb-2 min-h-5 text-small text-error">
+        {error}
+      </p>
+      <button
+        type="submit"
+        className="inline-flex min-h-12 cursor-pointer items-center rounded-md border-2 border-navy bg-navy px-5 py-2.5 font-bold text-paper"
+      >
+        I pledge
+      </button>
+
+      <div role="status">
+        {saved && (
+          <div className="mt-4 rounded-r-md border-l-4 border-green bg-line px-4 py-3">
+            <strong>{saved.name ? `Thank you, ${saved.name}.` : "Thank you."}</strong>
+            <p className="mt-1">
+              You pledged to: {saved.picks.map((i) => pledgeOptions[i]?.toLowerCase()).join("; ")}. Your pledge is kept on this
+              device only, as a reminder to yourself.
+            </p>
+          </div>
+        )}
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Tricolor tokens: see DESIGN.md. Light is the default; dark applies when <html data-theme="dark">. */
+:root {
+  color-scheme: light;
+  --saffron-500: #ff9933;
+  --paper-50: #ffffff;
+  --green-600: #138808;
+  --navy-800: #000080;
+  --ink-900: #1a1a2e;
+  --ink-muted: #4a4a5a;
+  --on-saffron: #1a1a2e; /* never white on saffron, in either theme */
+  --on-green: #ffffff;
+  --art-ground: #fff4e8;
+  --line: #1a1a2e1f;
+  --error: #b00020;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper-50: #0b1220;
+  --green-600: #1fa30f;
+  --navy-800: #9fa8ff;
+  --ink-900: #f5f5f0;
+  --ink-muted: #c4c6d0;
+  --on-green: #0b1220; /* white on #1FA30F is only 3.3:1 */
+  --art-ground: #152036;
+  --line: #f5f5f01f;
+  --error: #ffb4ab;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-saffron: var(--saffron-500);
+  --color-paper: var(--paper-50);
+  --color-green: var(--green-600);
+  --color-navy: var(--navy-800);
+  --color-ink: var(--ink-900);
+  --color-muted: var(--ink-muted);
+  --color-on-saffron: var(--on-saffron);
+  --color-on-green: var(--on-green);
+  --color-art-ground: var(--art-ground);
+  --color-line: var(--line);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  /* Type scale from DESIGN.md */
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-lead: 18px;
+  --text-lead--line-height: 28px;
+  --text-heading: 32px;
+  --text-heading--line-height: 40px;
+  --text-title: 48px;
+  --text-title--line-height: 56px;
+
+  --radius-md: 8px;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--paper-50);
+  color: var(--ink-900);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--navy-800);
+  outline-offset: 3px;
+}
+
+/* Parallax: a layer moves by --p (set in JS, in px of scroll offset) times its own --speed. */
+.parallax-layer {
+  transform: translate3d(0, calc(var(--p, 0) * var(--speed, 0) * 1px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer {
+    transform: none;
+  }
+}
