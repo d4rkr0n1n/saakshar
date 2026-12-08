@@ -8,7 +8,8 @@ import { join } from "node:path";
 // Rendered once at build time: the site is a static export.
 export const dynamic = "force-static";
 
-const size = { width: 1200, height: 630 };
+// Square, so WhatsApp, LinkedIn and X small cards show the whole image without cropping.
+const size = { width: 1200, height: 1200 };
 
 const INK = "#1A1A2E";
 const SAFFRON = "#FF9933";
@@ -29,7 +30,7 @@ export function GET() {
           width: "100%",
           height: "100%",
           display: "flex",
-          padding: 56,
+          padding: 80,
           background: `linear-gradient(163deg, ${SAFFRON} 0%, #FFFFFF 50%, ${GREEN} 100%)`,
           fontFamily: "Inter",
         }}
@@ -41,11 +42,11 @@ export function GET() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            padding: "48px 56px",
+            padding: "72px 80px",
             background: "#FFFFFF",
             border: `4px solid ${INK}`,
-            borderRadius: 16,
-            boxShadow: `12px 12px 0 ${INK}`,
+            borderRadius: 24,
+            boxShadow: `16px 16px 0 ${INK}`,
             color: INK,
           }}
         >
@@ -53,10 +54,10 @@ export function GET() {
             <div
               style={{
                 display: "flex",
-                padding: "8px 24px",
-                fontSize: 26,
+                padding: "12px 32px",
+                fontSize: 40,
                 background: SAFFRON,
-                border: `3px solid ${INK}`,
+                border: `4px solid ${INK}`,
                 borderRadius: 999,
                 transform: "rotate(-2deg)",
               }}
@@ -65,18 +66,19 @@ export function GET() {
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", fontFamily: "Fraunces", fontSize: 64, lineHeight: 1.1 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontFamily: "Fraunces", fontSize: 108, lineHeight: 1.1 }}>
+            <div style={{ display: "flex" }}>Learning is for</div>
             <div style={{ display: "flex" }}>
-              Learning is for&nbsp;
-              <span style={{ background: SAFFRON, padding: "0 12px", borderRadius: 8 }}>everyone.</span>
+              <span style={{ background: SAFFRON, padding: "0 20px", borderRadius: 12 }}>everyone.</span>
             </div>
-            <div style={{ display: "flex" }}>No exceptions, no age limit.</div>
+            <div style={{ display: "flex", fontSize: 72, marginTop: 32 }}>No exceptions,</div>
+            <div style={{ display: "flex", fontSize: 72 }}>no age limit.</div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img only */}
-            <img src={`data:image/svg+xml;base64,${icon}`} width={64} height={64} alt="" />
-            <div style={{ display: "flex", fontFamily: "Fraunces", fontSize: 48 }}>
+            <img src={`data:image/svg+xml;base64,${icon}`} width={96} height={96} alt="" />
+            <div style={{ display: "flex", fontFamily: "Fraunces", fontSize: 72 }}>
               Saakshar<span style={{ color: GREEN }}>.</span>
             </div>
           </div>
