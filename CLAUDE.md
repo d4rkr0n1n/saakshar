@@ -24,7 +24,7 @@ Next.js 16 differs from older versions (see AGENTS.md). `next.config.ts` enables
 - **Dark mode** works by setting `data-theme="dark"` on `<html>`, and the `dark:` variant is wired to the same attribute. Most components need no `dark:` classes because the variables swap.
 - **Text on colour bands:** use `text-on-saffron` (always #1A1A2E) and `text-on-green` (white in light mode, navy-black in dark mode, because white on the dark green #1FA30F is only 3.3:1).
 - **Content** (pillars, generations, ways to help, pledge options) lives in `lib/content.ts`. `app/page.tsx` is a server component that renders it.
-- **Client components:** `components/PledgeForm.tsx` (saves the pledge to `localStorage` only; nothing is sent anywhere) and `components/Parallax.tsx`.
+- **Client components:** `components/PledgeForm.tsx` (saves the pledge to `localStorage` only; nothing is sent anywhere. After saving, it offers a PNG pledge card drawn on a canvas in the browser by `lib/pledgeCard.ts`) and `components/Parallax.tsx`.
 - **Parallax:** `<Parallax>` sets a `--p` px offset on its element on scroll, batched with requestAnimationFrame. Each `<Layer speed={n}>` inside it is moved by `--p × --speed` through the `.parallax-layer` class in `globals.css`. `anchor="top"` (used by the hero) keeps layers where they are drawn at load. The default `anchor="center"` is for mid-page bands. Keep speeds within about ±0.3, and remember that both the JS and the CSS switch it off under `prefers-reduced-motion`. A layer that moves needs an `overflow-hidden` parent, and a background layer needs extra height (see the hero's `-top-[35%] -bottom-[35%]`).
 
 ## Design rules to respect

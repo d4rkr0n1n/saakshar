@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { pledgeOptions } from "@/lib/content";
+import { drawPledgeCard } from "@/lib/pledgeCard";
 
 type Pledge = { name: string; picks: number[]; at: number };
 const KEY = "saakshar-pledge";
@@ -11,6 +12,7 @@ export function PledgeForm() {
   const [picks, setPicks] = useState<number[]>([]);
   const [saved, setSaved] = useState<Pledge | null>(null);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   // Restore a pledge made earlier on this device.
   useEffect(() => {
@@ -40,6 +42,22 @@ export function PledgeForm() {
       localStorage.setItem(KEY, JSON.stringify(p));
     } catch {}
     setSaved(p);
+  };
+
+  const download = async () => {
+    if (!saved) return;
+    setBusy(true);
+    try {
+      const blob = await drawPledgeCard(saved.name, saved.picks.map((i) => pledgeOptions[i]).filter(Boolean), saved.at);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "saakshar-pledge-card.png";
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -93,6 +111,14 @@ export function PledgeForm() {
               You pledged to: {saved.picks.map((i) => pledgeOptions[i]?.toLowerCase()).join("; ")}. Your pledge stays on this
               device only, as a reminder to yourself. We don’t send it anywhere.
             </p>
+            <button
+              type="button"
+              onClick={download}
+              disabled={busy}
+              className="press mt-3 inline-flex min-h-12 cursor-pointer items-center rounded-md border-2 border-[#1a1a2e] bg-navy px-5 py-2.5 font-bold text-paper disabled:cursor-wait"
+            >
+              {busy ? "Making your card…" : "Download your pledge card"}
+            </button>
           </div>
         )}
       </div>
