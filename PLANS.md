@@ -27,6 +27,8 @@ Saakshar in your language. The whole site will be available in:
 - हिन्दी (Hindi)
 - বাংলা (Bengali)
 
+More Indian languages are coming soon after these three.
+
 Switch with one tap and the site remembers your choice.
 
 ## 📊 Google Sheets Support (if possible)
