@@ -40,7 +40,11 @@ export function PledgeForm() {
     const p = { name: name.trim().slice(0, 40), picks, at: Date.now() };
     try {
       localStorage.setItem(KEY, JSON.stringify(p));
-    } catch {}
+    } catch {
+      setError("Couldn’t save on this device. Check your browser storage settings and try again.");
+      setSaved(null);
+      return;
+    }
     setSaved(p);
   };
 
