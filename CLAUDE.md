@@ -15,7 +15,7 @@ npm run lint    # eslint
 npx tsc --noEmit  # type-check only; run `npm run build` once first so Next generates types such as LayoutProps
 ```
 
-Next.js 16 differs from older versions (see AGENTS.md). `next.config.ts` enables `cacheComponents` and loads Tailwind through the `@tailwindcss/turbopack` loader. There is no PostCSS config.
+Next.js 16 differs from older versions (see AGENTS.md). `next.config.ts` sets `output: "export"` (a static site for GitHub Pages, deployed by `.github/workflows/nextjs.yml`), takes `basePath` from `PAGES_BASE_PATH`, and loads Tailwind through the `@tailwindcss/turbopack` loader. There is no PostCSS config. `cacheComponents` is off because static export does not support it. Anything needing a server (request-time rendering, image optimisation, non-GET route handlers) will not work. The preview image and Apple icon are `force-static` route handlers at `app/og.png` and `app/apple-icon.png`, so the export gives them a `.png` extension.
 
 ## How it fits together
 
