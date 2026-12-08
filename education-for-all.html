@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education for All</title>
+<meta name="claude:search" content="A single-page website on the theme Education for all, built with the Tricolor design system: saffron, white and green bands with navy accents. Visitors read why learning matters at every age, see four pillars of access, quality, inclusion and lifelong learning, and can make a small pledge to help. It looks like a warm, flat illustrated campaign poster with an open book and a growing sapling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Fraunces:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: warm, plain, respectful; readable by a grandparent and a teenager alike.
+     IDEA: a school noticeboard campaign poster laid over the tricolor.
+     PICTURE: an open book with a sapling growing out of it, a rising saffron sun, letters in three scripts.
+     COLOUR and TYPE: Tricolor tokens from DESIGN.md; Fraunces for headings, Inter for everything else.
+     LAYOUT: gradient hero with a solid card, then full-width saffron, paper and green bands to the footer. */
+  :root {
+    color-scheme: light;
+    --saffron-500: #FF9933;
+    --paper-50: #FFFFFF;
+    --green-600: #138808;
+    --navy-800: #000080;
+    --ink-900: #1A1A2E;
+    --ink-muted: #4A4A5A;
+    --on-saffron: #1A1A2E;   /* never white on saffron, in either theme */
+    --on-green: #FFFFFF;
+    --line: #1A1A2E1F;
+    --space-4: 16px; --space-6: 24px; --space-8: 32px;
+    --radius-md: 8px; --radius-pill: 999px;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: Fraunces, Georgia, serif;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper-50: #0B1220;
+    --green-600: #1FA30F;
+    --navy-800: #9FA8FF;
+    --ink-900: #F5F5F0;
+    --ink-muted: #C4C6D0;
+    --on-green: #0B1220;     /* white on #1FA30F is only 3.3:1 */
+    --line: #F5F5F01F;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 80px; }
+  body { margin: 0; font: 16px/24px var(--sans); color: var(--ink-900); background: var(--paper-50); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(36px, 6vw, 48px); line-height: 1.15; }
+  h2 { font-size: 32px; line-height: 40px; margin-bottom: var(--space-4); }
+  h3 { font-size: 22px; line-height: 28px; margin-bottom: 8px; }
+  p { margin: 0 0 var(--space-4); max-width: 68ch; }
+  a { color: var(--navy-800); }
+  .muted { color: var(--ink-muted); font-size: 14px; line-height: 20px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .band { padding: clamp(40px, 6vw, 72px) max(5vw, 16px); }
+
+  /* Navigation */
+  .nav { position: sticky; top: 0; z-index: 5; background: var(--paper-50); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-6); padding: 12px max(5vw, 16px); }
+  .brand { font: 700 22px/28px var(--display); color: var(--ink-900); text-decoration: none; margin-right: auto; }
+  .nav a:not(.brand) { color: var(--ink-900); text-decoration: none; padding: 10px 0; }
+  .nav a:not(.brand):hover { color: var(--navy-800); text-decoration: underline; }
+
+  /* Hero: the signature gradient, with a solid card for the words */
+  .hero { background: linear-gradient(163deg, var(--saffron-500) 0%, var(--paper-50) 50%, var(--green-600) 100%); padding: clamp(32px, 6vw, 80px) max(5vw, 16px); }
+  .hero-card { max-width: 1120px; margin: 0 auto; background: var(--paper-50); border-radius: var(--radius-md); box-shadow: 0 4px 24px #0000001f;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; overflow: hidden; }
+  .hero-text { padding: clamp(24px, 4vw, 48px); }
+  .hero-text p { font-size: 18px; line-height: 28px; margin-top: var(--space-4); }
+  .hero-art { align-self: stretch; background: #FFF4E8; display: grid; place-items: center; padding: var(--space-6); }
+  :root[data-theme="dark"] .hero-art { background: #152036; }
+  .hero-art svg { width: 100%; max-width: 480px; height: auto; display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-6); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; border: 2px solid var(--navy-800); border-radius: var(--radius-md); padding: 10px 20px;
+    background: var(--navy-800); color: var(--paper-50); font: 700 16px/24px var(--sans); text-decoration: none; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--navy-800); }
+  .btn:focus-visible, .nav a:focus-visible, input:focus-visible { outline: 3px solid var(--navy-800); outline-offset: 3px; }
+  .tag { display: inline-block; border-radius: var(--radius-pill); padding: 4px 12px; background: var(--green-600); color: var(--on-green); font-size: 14px; line-height: 20px; }
+
+  /* Saffron band */
+  .saffron { background: var(--saffron-500); color: var(--on-saffron); }
+  .saffron .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .quote { background: #FFFFFF; color: #1A1A2E; border-radius: var(--radius-md); padding: var(--space-6); }
+  .quote strong { display: block; font: 700 32px/40px var(--display); margin-bottom: 8px; }
+
+  /* Pillars */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+  .card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); background: var(--paper-50); }
+  .card svg { width: 48px; height: 48px; display: block; margin-bottom: var(--space-4); }
+  .card p { margin: 0; }
+
+  /* Generations */
+  .gens { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-8); margin-top: var(--space-6); }
+  .gen { border-top: 4px solid var(--saffron-500); padding-top: var(--space-4); }
+  .gen:nth-child(2) { border-color: var(--navy-800); }
+  .gen:nth-child(3) { border-color: var(--green-600); }
+  .gen .tag { margin-bottom: 12px; }
+
+  /* Green band: help and pledge */
+  .green { background: var(--green-600); color: var(--on-green); }
+  .green .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .green ul { padding-left: 20px; margin: 0; }
+  .green li { margin-bottom: 12px; }
+  .pledge { background: var(--paper-50); color: var(--ink-900); border-radius: var(--radius-md); padding: var(--space-6); }
+  .pledge label.field { display: block; font-weight: 700; margin-bottom: 8px; }
+  .pledge input[type="text"] { width: 100%; font: 16px/24px var(--sans); padding: 10px 12px; min-height: 48px; border: 2px solid var(--ink-muted); border-radius: var(--radius-md);
+    background: var(--paper-50); color: var(--ink-900); margin-bottom: var(--space-4); }
+  fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); }
+  legend { font-weight: 700; margin-bottom: 8px; }
+  .check { display: flex; gap: 12px; align-items: center; min-height: 44px; }
+  .check input { width: 22px; height: 22px; accent-color: var(--navy-800); flex: none; }
+  .thanks { display: none; border-left: 4px solid var(--green-600); padding: 12px var(--space-4); margin-top: var(--space-4); background: var(--line); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  .thanks.show { display: block; }
+  .err { color: #B00020; font-size: 14px; min-height: 20px; margin: 0 0 8px; }
+  :root[data-theme="dark"] .err { color: #FFB4AB; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+
+  @media (max-width: 760px) {
+    .hero-card, .saffron .wrap, .green .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { order: -1; padding: var(--space-4); }
+    .hero-art svg { max-width: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">Saakshar</a>
+    <a href="#why">Why it matters</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#ages">Every age</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-card">
+    <div class="hero-text">
+      <span class="tag">Education for all</span>
+      <h1 style="margin-top:16px">Every child, every elder, every learner deserves to read the world.</h1>
+      <p>Learning opens doors for a whole family, not just one person. Saakshar is a call to make sure no one is left outside the classroom, whatever their age, language or means.</p>
+      <div class="actions">
+        <a class="btn" href="#help">Make a pledge</a>
+        <a class="btn ghost" href="#why">Why it matters</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 400" role="img" aria-labelledby="art-t">
+        <title id="art-t">An open book with a green sapling growing from its pages, under a rising saffron sun, with the letters अ, A and १ floating above</title>
+        <circle cx="240" cy="170" r="120" fill="#FF9933"/>
+        <circle cx="222" cy="152" r="84" fill="#FFFFFF" opacity=".16"/>
+        <!-- ground -->
+        <ellipse cx="240" cy="352" rx="200" ry="22" fill="#000000" opacity=".12"/>
+        <!-- sapling -->
+        <path d="M240 280 C238 230 244 190 240 140" stroke="#0F6B06" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M240 200 C200 196 176 170 172 140 C206 140 234 160 240 200Z" fill="#138808"/>
+        <path d="M240 200 C214 190 196 170 172 140" stroke="#0F6B06" stroke-width="2" fill="none"/>
+        <path d="M241 170 C280 168 306 140 310 108 C274 108 246 130 241 170Z" fill="#1FA30F"/>
+        <path d="M241 170 C268 158 290 134 310 108" stroke="#0F6B06" stroke-width="2" fill="none"/>
+        <path d="M240 142 C226 120 228 98 240 80 C254 98 254 120 240 142Z" fill="#138808"/>
+        <!-- book: left page -->
+        <path d="M240 290 C200 270 140 268 80 282 L80 340 C140 326 200 328 240 348Z" fill="#E8E6DF"/>
+        <path d="M240 280 C200 258 140 256 84 270 L84 330 C140 316 200 318 240 338Z" fill="#FFFFFF" stroke="#1A1A2E" stroke-opacity=".25"/>
+        <!-- book: right page -->
+        <path d="M240 290 C280 270 340 268 400 282 L400 340 C340 326 280 328 240 348Z" fill="#D9D6CC"/>
+        <path d="M240 280 C280 258 340 256 396 270 L396 330 C340 316 280 318 240 338Z" fill="#FFFFFF" stroke="#1A1A2E" stroke-opacity=".25"/>
+        <path d="M240 280 L240 338" stroke="#1A1A2E" stroke-opacity=".35" stroke-width="2"/>
+        <g stroke="#000080" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+          <path d="M108 284 C150 276 190 278 220 290"/><path d="M108 300 C150 292 190 294 220 306"/><path d="M108 316 C140 309 170 310 196 318"/>
+          <path d="M260 290 C290 278 330 276 372 284"/><path d="M260 306 C290 294 330 292 372 300"/><path d="M284 318 C310 310 340 309 372 316"/>
+        </g>
+        <!-- letters in three scripts -->
+        <g font-family="Fraunces, Georgia, serif" font-weight="700" text-anchor="middle">
+          <circle cx="96" cy="96" r="34" fill="#FFFFFF" stroke="#1A1A2E" stroke-opacity=".2"/>
+          <text x="96" y="110" font-size="40" fill="#1A1A2E">अ</text>
+          <circle cx="388" cy="72" r="30" fill="#000080"/>
+          <text x="388" y="85" font-size="36" fill="#FFFFFF">A</text>
+          <circle cx="404" cy="196" r="26" fill="#138808"/>
+          <text x="404" y="208" font-size="32" fill="#FFFFFF">१</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band saffron" id="why">
+  <div class="wrap">
+    <div>
+      <h2>Why it matters</h2>
+      <p>A person who can read and count can follow a doctor’s note, check a bank slip, help a child with homework and speak up for themselves. Education is how one family’s progress becomes a whole community’s.</p>
+      <p>When a girl stays in school, when a farmer learns to read a seed packet, when a grandmother sends her first message on a phone, the change reaches everyone around them.</p>
+    </div>
+    <div class="quote">
+      <strong>A right, not a favour</strong>
+      <p>Article 21A of the Constitution of India, given effect by the Right of Children to Free and Compulsory Education Act, 2009, guarantees free and compulsory schooling to every child aged 6 to 14.</p>
+      <p style="margin:0">The law opens the door. People keep it open: teachers, parents, neighbours and volunteers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pillars">
+  <div class="wrap">
+    <h2>Four pillars of education for all</h2>
+    <p class="muted" style="font-size:16px;line-height:24px">Getting children into school is the start. These four together make learning real.</p>
+    <div class="grid" id="pillar-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="ages" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Learning at every age</h2>
+    <p>Education for all means all ages. Each generation has something to learn, and something to teach.</p>
+    <div class="gens" id="gen-list"></div>
+  </div>
+</section>
+
+<section class="band green" id="help">
+  <div class="wrap">
+    <div>
+      <h2>How you can help</h2>
+      <p>You don’t need a classroom to teach. Small, steady help adds up.</p>
+      <ul>
+        <li><strong>Give an hour a week</strong> to help a child in your area with reading or sums.</li>
+        <li><strong>Pass on books</strong> your family has outgrown to a school or community library.</li>
+        <li><strong>Teach an elder</strong> to read a bus board, sign their name or use a phone safely.</li>
+        <li><strong>Mentor a young person</strong> through exams, college forms or a first job.</li>
+        <li><strong>Speak up</strong> when a child near you is out of school, and connect the family with the local school.</li>
+      </ul>
+    </div>
+    <form class="pledge" id="pledge" novalidate>
+      <h3>Make a pledge</h3>
+      <p class="muted">Choose what you will do this month.</p>
+      <label class="field" for="pname">Your first name (optional)</label>
+      <input type="text" id="pname" name="pname" autocomplete="given-name">
+      <fieldset>
+        <legend>I will…</legend>
+        <div id="pledge-options"></div>
+      </fieldset>
+      <p class="err" id="perr" role="alert"></p>
+      <button class="btn" type="submit">I pledge</button>
+      <div class="thanks" id="thanks" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p style="margin:0"><strong style="font-family:var(--display)">Saakshar</strong> · Education for all</p>
+    <p class="muted" style="margin:0">Built with the Tricolor design system.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const icon = (fill, inner) => `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="${fill}"/>${inner}</svg>`;
+  const pillars = [
+    { t: 'Access', d: 'A school within reach, open to every child, with no fee, uniform or distance keeping them out.',
+      i: icon('#FF9933', '<path d="M10 24 L24 12 L38 24 V37 H10Z" fill="#FFFFFF"/><rect x="20" y="27" width="8" height="10" fill="#1A1A2E"/>') },
+    { t: 'Quality', d: 'Trained teachers, books in hand and time to understand, so children learn and don’t just attend.',
+      i: icon('#000080', '<path d="M12 14 H23 V36 H12Z M25 14 H36 V36 H25Z" fill="#FFFFFF"/><path d="M15 20 H20 M15 25 H20 M28 20 H33 M28 25 H33" stroke="#000080" stroke-width="2"/>') },
+    { t: 'Inclusion', d: 'Girls, children with disabilities, first-generation learners and every language community, side by side.',
+      i: icon('#138808', '<circle cx="17" cy="19" r="5" fill="#FFFFFF"/><circle cx="31" cy="19" r="5" fill="#FFFFFF"/><path d="M8 36 C8 28 26 28 26 36Z M22 36 C22 28 40 28 40 36Z" fill="#FFFFFF"/>') },
+    { t: 'Lifelong learning', d: 'Literacy classes for adults, skills for workers and digital basics for elders. Learning has no age limit.',
+      i: icon('#1A1A2E', '<path d="M24 36 C23 28 25 22 24 14" stroke="#1FA30F" stroke-width="3" fill="none"/><path d="M24 24 C17 24 13 19 13 14 C19 14 24 18 24 24Z M24 20 C31 20 35 15 35 10 C29 10 24 14 24 20Z" fill="#1FA30F"/><path d="M12 36 H36" stroke="#FF9933" stroke-width="3"/>') }
+  ];
+  document.getElementById('pillar-grid').innerHTML = pillars.map(p =>
+    `<article class="card">${p.i}<h3>${p.t}</h3><p>${p.d}</p></article>`).join('');
+
+  const gens = [
+    { tag: 'Children', t: 'A strong start', d: 'Reading, numbers and curiosity in the early years shape everything after. Every child in a classroom, every day.' },
+    { tag: 'Young people', t: 'Skills for life and work', d: 'Finishing school, choosing a path and learning a trade or a degree. Mentors and role models make the difference.' },
+    { tag: 'Parents and elders', t: 'Never too late', d: 'Adult literacy, money basics and staying safe online. A grandparent who learns to read often becomes a child’s best teacher.' }
+  ];
+  document.getElementById('gen-list').innerHTML = gens.map(g =>
+    `<div class="gen"><span class="tag">${g.tag}</span><h3>${g.t}</h3><p>${g.d}</p></div>`).join('');
+
+  const options = ['Give an hour a week to a young learner', 'Pass on books to a school or library', 'Teach an elder a new skill', 'Mentor a young person', 'Speak up for a child out of school'];
+  document.getElementById('pledge-options').innerHTML = options.map((o, n) =>
+    `<label class="check" for="opt${n}"><input type="checkbox" id="opt${n}" value="${n}"> ${o}</label>`).join('');
+
+  const form = document.getElementById('pledge'), thanks = document.getElementById('thanks'), err = document.getElementById('perr'), nameIn = document.getElementById('pname');
+  const KEY = 'saakshar-pledge';
+  const show = (p) => {
+    thanks.textContent = '';
+    const h = document.createElement('strong');
+    h.textContent = p.name ? `Thank you, ${p.name}.` : 'Thank you.';
+    const s = document.createElement('p');
+    s.style.margin = '4px 0 0';
+    s.textContent = `You pledged to: ${p.picks.map(i => options[i].toLowerCase()).join('; ')}. Your pledge is kept on this device only, as a reminder to yourself.`;
+    thanks.append(h, s);
+    thanks.classList.add('show');
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && Array.isArray(saved.picks)) {
+      nameIn.value = saved.name || '';
+      saved.picks.forEach(i => { const c = document.getElementById('opt' + i); if (c) c.checked = true; });
+      show(saved);
+    }
+  } catch (e) {}
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const picks = [...form.querySelectorAll('input[type=checkbox]:checked')].map(c => +c.value);
+    if (!picks.length) { err.textContent = 'Choose at least one thing you will do.'; thanks.classList.remove('show'); return; }
+    err.textContent = '';
+    const p = { name: nameIn.value.trim().slice(0, 40), picks, at: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e2) {}
+    show(p);
+  });
+}
+</script>
+</body>
+</html>
