@@ -164,7 +164,7 @@ export default function Home() {
         </section>
 
         <Parallax className="relative overflow-hidden border-y-2 border-[#1a1a2e] bg-green text-on-green">
-          <Layer speed={-0.18} className="pointer-events-none absolute -left-20 top-1/2 -mt-40 size-80 rounded-full bg-white/10" aria-hidden />
+          <Layer speed={-0.18} className="pointer-events-none absolute -left-20 top-1/2 -mt-40 size-80 rounded-full bg-black/10 dark:bg-white/10" aria-hidden />
           <section id="help" className={`relative ${band}`}>
             <div className={`${wrap} grid gap-8 md:grid-cols-2 md:items-start`}>
               <div>
