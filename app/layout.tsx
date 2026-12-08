@@ -8,7 +8,7 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], wei
 export const metadata: Metadata = {
   title: "Education for All · Saakshar",
   description:
-    "Every child, every elder, every learner deserves to read the world. Why education matters, four pillars of education for all, and how you can help.",
+    "Learning is for everyone. No exceptions, no age limit. Why education matters, the big four of education for all, what’s coming next and how you can pull up.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

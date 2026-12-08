@@ -38,6 +38,17 @@ Saffron, white and green are the core palette. Navy is the one cool accent. Ligh
 - Spacing steps: 16px (card padding), 24px (section gap), 32px (between major blocks).
 - Corners: 8px for cards and buttons; fully round (999px) for tags and chips.
 
+## Sticker style
+
+The site uses a flat, bold "sticker" look aimed at younger readers, built only from the colours above.
+
+- Cards, buttons, chips and the hero panel have a 2px ink outline and a solid offset shadow with no blur: `4px 4px 0` (8px for the hero panel). On page surfaces the outline and shadow follow ink-900, so they turn light in dark mode. On the saffron and green bands, and over the gradient, they stay #1A1A2E.
+- Buttons lift 2px on hover and press flat on click, over 120ms. This is switched off under `prefers-reduced-motion`.
+- One word in a heading can be highlighted with a colour band behind it. The text uses that band's text colour: on-saffron on saffron, on-green on green, #1A1A2E on white.
+- Sections open with a small numbered label such as "01 / Why" (14px, bold, uppercase).
+- The hero headline may use display size, 64px / 68px. Use it for the hero only.
+- A small static tilt (1 to 2 degrees) is allowed on a single chip or card per section. Never animate it.
+
 ## Appealing across generations
 
 - Large, clear type and high contrast for older readers.

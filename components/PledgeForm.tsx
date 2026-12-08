@@ -30,7 +30,7 @@ export function PledgeForm() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!picks.length) {
-      setError("Choose at least one thing you will do.");
+      setError("Pick at least one thing. You got this.");
       setSaved(null);
       return;
     }
@@ -43,12 +43,12 @@ export function PledgeForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-md bg-paper p-6 text-ink">
-      <h3 className="mb-2 font-display text-[22px] leading-7">Make a pledge</h3>
-      <p className="mb-4 text-small text-muted">Choose what you will do this month.</p>
+    <form onSubmit={submit} noValidate className="rounded-md border-2 border-[#1a1a2e] bg-paper p-6 text-ink shadow-hard-fixed">
+      <h3 className="mb-2 font-display text-[28px] leading-9">Lock in your pledge</h3>
+      <p className="mb-4 text-small text-muted">What are you doing this month? Pick one or more.</p>
 
       <label htmlFor="pname" className="mb-2 block font-bold">
-        Your first name (optional)
+        Your first name (optional, no pressure)
       </label>
       <input
         id="pname"
@@ -56,11 +56,11 @@ export function PledgeForm() {
         autoComplete="given-name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        className="mb-4 min-h-12 w-full rounded-md border-2 border-muted bg-paper px-3 py-2.5 text-body text-ink"
+        className="mb-4 min-h-12 w-full rounded-md border-2 border-ink bg-paper px-3 py-2.5 text-body text-ink"
       />
 
       <fieldset className="mb-4">
-        <legend className="mb-2 font-bold">I will…</legend>
+        <legend className="mb-2 font-bold">This month I’ll…</legend>
         {pledgeOptions.map((o, i) => (
           <label key={o} htmlFor={`opt${i}`} className="flex min-h-11 items-center gap-3">
             <input
@@ -80,18 +80,18 @@ export function PledgeForm() {
       </p>
       <button
         type="submit"
-        className="inline-flex min-h-12 cursor-pointer items-center rounded-md border-2 border-navy bg-navy px-5 py-2.5 font-bold text-paper"
+        className="press inline-flex min-h-12 cursor-pointer items-center rounded-md border-2 border-[#1a1a2e] bg-saffron px-5 py-2.5 font-bold text-on-saffron"
       >
-        I pledge
+        Lock it in
       </button>
 
       <div role="status">
         {saved && (
-          <div className="mt-4 rounded-r-md border-l-4 border-green bg-line px-4 py-3">
-            <strong>{saved.name ? `Thank you, ${saved.name}.` : "Thank you."}</strong>
+          <div className="mt-4 rounded-md border-2 border-ink border-l-8 border-l-green bg-line px-4 py-3">
+            <strong>{saved.name ? `You’re a real one, ${saved.name}.` : "You’re a real one."}</strong>
             <p className="mt-1">
-              You pledged to: {saved.picks.map((i) => pledgeOptions[i]?.toLowerCase()).join("; ")}. Your pledge is kept on this
-              device only, as a reminder to yourself.
+              You pledged to: {saved.picks.map((i) => pledgeOptions[i]?.toLowerCase()).join("; ")}. Your pledge stays on this
+              device only, as a reminder to yourself. We don’t send it anywhere.
             </p>
           </div>
         )}
