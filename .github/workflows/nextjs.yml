@@ -55,7 +55,7 @@ jobs:
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         # No static_site_generator here: it writes a next.config.js that overrides next.config.ts
         # (dropping the Tailwind loader). next.config.ts sets output: "export" and reads
         # PAGES_BASE_PATH itself.
