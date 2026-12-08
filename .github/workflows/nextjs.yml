@@ -60,7 +60,7 @@ jobs:
         # (dropping the Tailwind loader). next.config.ts sets output: "export" and reads
         # PAGES_BASE_PATH itself.
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .next/cache
